@@ -1,0 +1,3 @@
+[build]
+  # The site's index.html lives in this folder, not the repository root.
+  publish = "Dulina_portfolio_HTML"
