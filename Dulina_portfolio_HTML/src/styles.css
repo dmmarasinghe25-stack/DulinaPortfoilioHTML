@@ -843,7 +843,7 @@ a {
     display: block;
   }
   .nav {
-    display: none;
+    display: flex;
     position: absolute;
     top: 71px;
     left: 0;
@@ -854,9 +854,23 @@ a {
     flex-direction: column;
     align-items: stretch;
     gap: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
   }
   .nav.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .nav.open {
+      transition: none;
+    }
   }
   .nav-cta {
     text-align: center;
