@@ -856,14 +856,14 @@ a {
     gap: 18px;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px) scale(0.98);
+    transform: translateX(-12px) scale(0.98);
     transform-origin: top;
     transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
   }
   .nav.open {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) scale(1);
+    transform: translateX(0) scale(1);
     transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
   }
   @media (prefers-reduced-motion: reduce) {
