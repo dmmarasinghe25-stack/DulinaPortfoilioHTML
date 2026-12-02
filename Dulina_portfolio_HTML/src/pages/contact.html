@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dulina Marasinghe - creative developer and designer portfolio" />
+    <title>Dulina Marasinghe | Portfolio</title>
+    <script src="../../src/scripts/theme-init.js"></script>
+    <link rel="stylesheet" href="../../src/styles.css" />
+  </head>
+  <body id="top">
+<!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <a class="logo" href="../../index.html">DM<span>.</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+        <a href="../../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects and   Designs</a>
+        <a href="experience.html">Experience</a>
+        <a class="nav-cta active" href="contact.html">Let&apos;s Talk <span>↗</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span aria-hidden="true">☾</span>
+        </button>
+    </nav>
+  </header>
+
+<!-- ========== PAGE CONTENT ========== -->
+    <main class="section inner-page">
+      <div class="section-label"><span>05 / GET IN TOUCH</span><span>YOUR NEXT IDEA STARTS HERE ↘</span></div>
+      <div class="inner-hero"><h1>Let&apos;s make<br />something <span>great.</span></h1></div>
+      <div class="contact-grid contact-page-grid">
+        <div>
+          <p>"Get in touch with me on social media."</p>
+          <p class="inner-lead">Have an idea, an opportunity, or just want to say hello? Send a message using the form.</p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/dulina-marasinghe-22199936a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/dmmarasinghe25-stack" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.behance.net/gallery/249757173/PORTFOLIO" target="_blank" rel="noreferrer">Behance ↗</a>
+            <a href="https://www.instagram.com/dulina_marasinghe_?utm_source=qr&dmpr=djk4d2hsY3pia3hr" target="_blank" rel="noreferrer">Instagram ↗</a>
+            <a href="https://wa.me/qr/USHCWE2RAQI5D1" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          </div>
+          
+        </div>
+        <div class="contact-form-wrap">
+          <form id="contact-form" novalidate>
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="Jane Smith" />
+              <small class="field-error" data-error-for="name" hidden></small>
+            </div>
+            <div>
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="jane@example.com" />
+              <small class="field-error" data-error-for="email" hidden></small>
+            </div>
+            <div>
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="What is this about?" />
+              <small class="field-error" data-error-for="subject" hidden></small>
+            </div>
+            <div>
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="5" placeholder="What is your idea/message...?"></textarea>
+            <small class="field-error" data-error-for="message" hidden></small>
+            </div>
+            <button class="button button-dark form-submit" type="submit">Send message <span>↗</span></button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+<!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <a class="logo" href="../../index.html">DM<span>.</span></a>
+    <p>Designed by Dulina Marasinghe.</p>
+    <p>Developed by Dananjaya Atapattu @ 2026 All rights reserved.</p>
+    <a href="#top">BACK TO TOP ↑</a>
+    <span>© <span id="footer-year">2026</span>All</span>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script>
+      emailjs.init({
+        publicKey: "WJ-x2eNctwl40k22Z",
+      });
+    </script>
+    <script src="../../src/scripts/script.js"></script>
+    <script src="../../src/scripts/main.js"></script>
+    <script src="../../src/scripts/contact.js"></script>
+  </body>
+</html>
