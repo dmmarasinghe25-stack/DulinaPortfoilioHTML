@@ -25,6 +25,13 @@ document.querySelector('.site-header .logo').addEventListener('click', function 
   setMenu(false);
 });
 
+/* ---------- 1.1 Show the loader when returning home via a logo ---------- */
+document.querySelectorAll('a.logo').forEach(function (logo) {
+  var target = new URL(logo.href, window.location.href);
+  target.searchParams.set('showLoader', '1');
+  logo.href = target.href;
+});
+
 /* ---------- 2. Light / dark theme toggle ---------- */
 var themeToggle = document.getElementById('theme-toggle');
 
