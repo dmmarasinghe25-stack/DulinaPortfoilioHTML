@@ -998,3 +998,76 @@ a {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Theme ink wipe (see main.js) ----------
+   The new theme is revealed by a growing circle from the toggle,
+   so turn off the browser's default cross-fade. */
+html.theme-wiping::view-transition-old(root),
+html.theme-wiping::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Colours switch instantly inside the wipe (no 0.2s colour fades). */
+html.theme-wiping *,
+html.theme-wiping *::before,
+html.theme-wiping *::after {
+  transition: none !important;
+}
+
+/* ---------- Menu pill glide (see nav-pill.js) ---------- */
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  background: var(--lime);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.nav.has-pill > a,
+.nav.has-pill > button {
+  position: relative;
+  z-index: 1;
+}
+/* The pill now draws the active background, so the link itself stays clear. */
+.nav.has-pill > a:not(.nav-cta).active {
+  background: transparent;
+}
+@media (min-width: 851px) {
+  .nav.has-pill {
+    position: relative;
+  }
+}
+/* "Let's Talk" keeps its own button look when it is the current page. */
+.nav > a.nav-cta.active {
+  color: white;
+}
+:root[data-theme="dark"] .nav > a.nav-cta.active {
+  color: #191a17;
+}
+
+/* ---------- Page changes: the header stays still ----------
+   Browsers that support page-to-page view transitions keep the
+   header in place and fade only the page content underneath. */
+@view-transition {
+  navigation: auto;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Not while the intro covers the homepage, nor during the theme ink wipe. */
+html.intro-active .site-header,
+html.theme-wiping .site-header {
+  view-transition-name: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

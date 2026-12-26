@@ -4,76 +4,88 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Dulina Marasinghe - creative developer and designer portfolio" />
-    <title>Dulina Marasinghe | Portfolio</title>
+    <title>Dulina Marasinghe | Creative Developer &amp; Designer</title>
     <script src="src/scripts/theme-init.js"></script>
-    <link rel="stylesheet" href="src/styles.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+    <link rel="stylesheet" href="src/styles.css?v=20261226c" />
     <style>
-      #loading-page {
-        display: none;
+      /* First-visit intro: critical styles so the cover is painted with the
+         very first frame (no flash of the homepage). The rest is in src/intro.css. */
+      .intro { display: none; }
+      html.intro-active { overflow: hidden; background: #1b2412; }
+      html.intro-active[data-theme="dark"] { background: #0b110a; }
+      html.intro-active .intro {
+        display: block;
         position: fixed;
         inset: 0;
         z-index: 1000;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        animation: loading-page-exit 8s linear forwards;
+        overflow: hidden;
+        --intro-bg: #1b2412;
       }
-
-      html.show-loading-page #loading-page {
-        display: block;
-      }
-
-      @keyframes loading-page-exit {
-        0%, 95% { opacity: 1; }
-        100% { opacity: 0; visibility: hidden; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #loading-page { animation-duration: 0.01ms; }
-      }
+      html.intro-active[data-theme="dark"] .intro { --intro-bg: #0b110a; }
+      .intro-curtain { position: absolute; inset: 0; background: var(--intro-bg); }
     </style>
     <script>
+      /* Start the intro BEFORE the first paint (no flash of the homepage).
+         It plays on every load of the homepage: entering the URL,
+         refreshing, and clicking the DM logo, but not via the "Home" menu link. */
       (function () {
+        // The "Home" menu link points to index.html#top: arriving that way skips
+        // the intro (a refresh still plays it). The DM logo links to plain index.html.
+        var navigation = window.performance && window.performance.getEntriesByType &&
+          window.performance.getEntriesByType('navigation')[0];
+        var isReload = !!navigation && navigation.type === 'reload';
+        var skip = window.location.hash === '#top' && !isReload;
+        if (skip) {
+          // Tidy the address so a later refresh is an ordinary homepage load.
+          window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
+        }
+
+        // Keep the address clean if an old link still carries ?showLoader=1.
         var params = new URLSearchParams(window.location.search);
-        var requestedByLogo = params.get('showLoader') === '1';
-        var navigation = window.performance && window.performance.getEntriesByType('navigation')[0];
-        var isRefresh = navigation && navigation.type === 'reload';
-        var isFirstVisit = false;
-
-        try {
-          isFirstVisit = window.localStorage.getItem('portfolio-loader-seen') !== '1';
-          if (isFirstVisit) {
-            window.localStorage.setItem('portfolio-loader-seen', '1');
-          }
-        } catch (error) {
-          console.warn('Unable to remember the loader state; it will show on each visit.', error);
-          isFirstVisit = true;
-        }
-
-        if (isFirstVisit || requestedByLogo || isRefresh) {
-          document.documentElement.classList.add('show-loading-page');
-        }
-
-        if (requestedByLogo) {
+        if (params.has('showLoader')) {
           params.delete('showLoader');
           var query = params.toString();
-          window.history.replaceState(
-            null,
-            document.title,
-            window.location.pathname + (query ? '?' + query : '') + window.location.hash
-          );
+          window.history.replaceState(null, document.title,
+            window.location.pathname + (query ? '?' + query : '') + window.location.hash);
         }
+
+        if (skip) return;
+
+        document.documentElement.classList.add('intro-active');
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'src/intro.css?v=20261226';
+        window.__intro = {
+          assets: new Promise(function (resolve, reject) {
+            link.onload = resolve;
+            link.onerror = reject;
+          })
+        };
+        document.head.appendChild(link);
       })();
     </script>
   </head>
   <body id="top">
-  <iframe id="loading-page" src="LoadingPage.html" title="Loading portfolio" aria-hidden="true" tabindex="-1"></iframe>
+  <!-- First-visit intro (removed from the page once it finishes) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-zoom">
+      <div class="intro-curtain"></div>
+      <div class="intro-logo">
+        <div class="intro-ghost"></div>
+        <div class="intro-fill"><div class="intro-liquid"></div></div>
+      </div>
+    </div>
+    <p class="intro-label"></p>
+  </div>
 <!-- ========== HEADER ========== -->
   <header class="site-header">
     <a class="logo" href="index.html">DM<span>.</span></a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="nav" id="nav">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html#top" class="active">Home</a>
         <a href="src/pages/about.html">About</a>
         <a href="src/pages/skills.html">Skills</a>
         <a href="src/pages/projects.html">Projects and   Designs</a>
@@ -189,6 +201,9 @@
     <span>© <span id="footer-year">2026</span>All</span>
   </footer>
 
-    <script src="src/scripts/main.js"></script>
+    <script src="src/scripts/intro.js?v=20261226"></script>
+    <script src="src/scripts/cursor-ghost.js?v=20261226"></script>
+    <script src="src/scripts/nav-pill.js?v=20261226c"></script>
+    <script src="src/scripts/main.js?v=20261226c"></script>
   </body>
 </html>

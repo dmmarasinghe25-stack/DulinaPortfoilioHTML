@@ -25,13 +25,6 @@ document.querySelector('.site-header .logo').addEventListener('click', function 
   setMenu(false);
 });
 
-/* ---------- 1.1 Show the loader when returning home via a logo ---------- */
-document.querySelectorAll('a.logo').forEach(function (logo) {
-  var target = new URL(logo.href, window.location.href);
-  target.searchParams.set('showLoader', '1');
-  logo.href = target.href;
-});
-
 /* ---------- 2. Light / dark theme toggle ---------- */
 var themeToggle = document.getElementById('theme-toggle');
 
@@ -45,9 +38,50 @@ function applyTheme(theme) {
   try { window.localStorage.setItem('portfolio-theme', theme); } catch (e) {}
 }
 
-themeToggle.addEventListener('click', function () {
-  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-});
+/* ---------- 2.1 Ink wipe: the new theme spreads out from the toggle ---------- */
+var themeWiping = false;
+
+function switchTheme() {
+  var nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Older browsers / reduce motion: switch instantly, as before.
+  if (!document.startViewTransition || reduceMotion) {
+    applyTheme(nextTheme);
+    return;
+  }
+  if (themeWiping) return; // ignore fast double-clicks while the ink spreads
+  themeWiping = true;
+
+  // Centre of the toggle; fall back to the top-right corner if it is hidden.
+  var box = themeToggle.getBoundingClientRect();
+  var x = box.width ? box.left + box.width / 2 : window.innerWidth - 40;
+  var y = box.height ? box.top + box.height / 2 : 40;
+  // Far enough to cover the farthest corner of the screen.
+  var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+  var root = document.documentElement;
+  root.classList.add('theme-wiping');
+
+  var transition = document.startViewTransition(function () {
+    applyTheme(nextTheme);
+  });
+
+  transition.ready.then(function () {
+    root.animate(
+      { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+      { duration: 750, easing: 'cubic-bezier(.65, .05, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  }).catch(function () {});
+
+  transition.finished.then(done, done);
+  function done() {
+    root.classList.remove('theme-wiping');
+    themeWiping = false;
+  }
+}
+
+themeToggle.addEventListener('click', switchTheme);
 applyTheme(document.documentElement.dataset.theme);
 
 /* ---------- 3. Footer year ---------- */
